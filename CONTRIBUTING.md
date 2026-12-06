@@ -36,7 +36,7 @@ Use `cue fmt .` and `make cuefmtcheck` to ensure proper formatting and `make lin
 
 ### Adding a test fixture
 
-Each file under `test/test-data/` or `examples/` needs a row in `test/test-data/fixtures.yaml`, kept sorted by file path. The row is the test case: `make test` validates the file against the row's `definition` and checks `schema.expect` (`ok` or `invalid`) and, on an invalid row, that some error contains `schema.cue-error`. An invalid row may also list `schema.cue-excludes`: substrings that no error for the file may contain, checked against every error the file has. Base a new `bad-` file on a valid one and break exactly one rule. If a file has no row, `make test` fails and prints a draft row to fill in.
+Each file under `test/test-data/` or `examples/` needs a row in `test/test-data/fixtures.yaml`, kept sorted by file path. The row is the test case: `make test` validates the file against the row's `definition` and checks `schema.expect` (`ok` or `invalid`) and, on an invalid row, that some error contains `schema.cue-error`. An invalid row may also list `schema.cue-excludes`: substrings that no error for the file may contain, checked against every error the file has. Base a new `bad-` file on a valid one and break exactly one rule. If a file has no row, `make test` fails and prints a draft row to fill in. because the draft does not include schema.cue-error, run `cue vet -c -d "<definition>" <file>` to see the exact CUE error message and copy a matching substring into schema.cue-error.
 
 ### Adding a new artifact type
 
